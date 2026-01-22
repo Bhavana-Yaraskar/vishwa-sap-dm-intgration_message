@@ -1,0 +1,12 @@
+{
+  "buildCommand": "cd frontend && bun install && bun run build",
+  "outputDirectory": "frontend/.svelte-kit/vercel/output",
+  "installCommand": "bun install",
+  "framework": null,
+  "env": {
+    "CLIENT_ID": "@client_id",
+    "CLIENT_SECRET": "@client_secret",
+    "AUTH_URL": "https://rb-dcmlp-d.authentication.eu20.hana.ondemand.com/oauth/token",
+    "API_URL": "https://api.test.eu20.dmc.cloud.sap"
+  }
+}

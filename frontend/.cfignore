@@ -1,0 +1,3 @@
+# Exclude platform-specific modules and stale builds
+node_modules/
+build/

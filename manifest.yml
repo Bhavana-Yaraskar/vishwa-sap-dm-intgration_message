@@ -1,0 +1,22 @@
+applications:
+  - name: dcmlp-monitor-integration-messages-summary
+    path: frontend
+    memory: 512M
+    disk_quota: 1G
+    buildpacks:
+      - nodejs_buildpack
+    routes:
+      - route: dcmlp-monitor-integration-messages-summary.cfapps.eu20.hana.ondemand.com
+    env:
+      NODE_ENV: production
+      # Install devDependencies so SvelteKit can build during staging
+      NPM_CONFIG_PRODUCTION: false
+      # Force fresh install on Linux during staging; avoid prebuilt node_modules
+      NODE_MODULES_CACHE: false
+      # Provide these securely via `cf set-env` or a vars file; avoid committing secrets
+      CLIENT_ID : "sb-b177b62d-0138-465e-afdd-7b0f30025408!b8088|dmc-services!b330"
+      CLIENT_SECRET : "ea4cefe6-39f5-4256-a770-d7bc06e8b983$zZ_sdjZsMjQrAKmzJhztbS1wA9sZWYozKS_zD1QYFJo="
+      AUTH_URL : "https://rb-dcmlp.authentication.eu20.hana.ondemand.com/oauth/token?grant_type=client_credentials"
+      API_URL : "https://api.eu20.dmc.cloud.sap/"
+    random-route: false
+    command: npm start

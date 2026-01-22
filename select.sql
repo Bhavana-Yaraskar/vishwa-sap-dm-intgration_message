@@ -1,0 +1,1 @@
+SELECT components.id, components.content FROM components LIMIT 100;
